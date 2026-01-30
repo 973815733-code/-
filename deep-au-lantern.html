@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="深澳灯彩,浙江省级非物质文化遗产,InLantern计划,活态传承,非遗创新,乡村振兴,南宋古韵,灯彩新生">
+    <meta name="description" content="深澳灯彩 - 浙江省级非物质文化遗产，通过InLantern计划实现活态传承、创新传播与乡村振兴，融合传统工艺与现代设计">
+    <title>深澳灯彩 | 南宋古韵·灯彩新生</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #DAA520;
+            --accent-color: #FFD700;
+            --bg-color: #FFF8DC;
+            --text-color: #333;
+            --light-text: #666;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        /* 导航栏 */
+        nav {
+            background: linear-gradient(135deg, var(--primary-color), #654321);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Banner区 */
+        .banner {
+            background: linear-gradient(rgba(139, 69, 19, 0.7), rgba(101, 67, 33, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="600"><rect fill="%238B4513" width="1920" height="600"/><text x="50%" y="50%" fill="%23DAA520" font-size="24" text-anchor="middle">深澳灯彩传统实物图占位</text></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .banner h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner .heritage-badge {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .banner p {
+            font-size: 1.5rem;
+            max-width: 800px;
+        }
+
+        /* 通用section样式 */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 1rem auto;
+        }
+
+        /* 关于深澳灯彩区 */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            background: #E8DCC5;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .heritage-status {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .status-item {
+            text-align: center;
+        }
+
+        .status-item h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-item p {
+            color: var(--light-text);
+        }
+
+        /* InLantern计划核心区 */
+        .inlantern-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .inlantern-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .inlantern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .inlantern-card h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .inlantern-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .inlantern-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .inlantern-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* 产品与体验区 */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-card .product-image {
+            height: 250px;
+            background: #E8DCC5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        .product-card .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-card h4 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        .product-card .click-hint {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(139, 69, 19, 0.8);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover .click-hint {
+            opacity: 1;
+        }
+
+        .experience-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .experience-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-color);
+            border-radius: 8px;
+        }
+
+        .experience-item h4 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 数字互动区 */
+        .digital-section {
+            background: linear-gradient(135deg, #8B4513, #654321);
+            color: white;
+        }
+
+        .digital-section h2 {
+            color: var(--accent-color);
+        }
+
+        .digital-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .digital-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .digital-card h4 {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .digital-card .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: white;
+            margin: 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .digital-card .social-links {
+            margin-top: 1rem;
+        }
+
+        .digital-card a {
+            color: white;
+            text-decoration: none;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--secondary-color);
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+
+        .digital-card a:hover {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .user-works {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .user-works h4 {
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .work-item {
+            aspect-ratio: 1;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        /* 传承与保护区 */
+        .heritage-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .heritage-person {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .heritage-person h3 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .heritage-person .person-image {
+            height: 300px;
+            background: #E8DCC5;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+        }
+
+        .heritage-protection {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .protection-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-color);
+            border-radius: 8px;
+        }
+
+        .protection-item h4 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 新闻动态与联系区 */
+        .news-contact-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .news-contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .news-list h3, .contact-info h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .news-item {
+            padding: 1rem;
+            border-left: 3px solid var(--secondary-color);
+            margin-bottom: 1rem;
+            background: var(--bg-color);
+        }
+
+        .news-item h5 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .news-item .date {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            margin-top: 1rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .contact-form button {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: var(--secondary-color);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            margin: 2rem 0;
+        }
+
+        .footer-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-color);
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .banner h1 {
+                font-size: 2rem;
+            }
+
+            .banner p {
+                font-size: 1.2rem;
+            }
+
+            .about-content, .heritage-content, .news-contact-grid,
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .inlantern-grid, .products-grid, .digital-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner {
+                height: 400px;
+            }
+
+            .banner h1 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">深澳灯彩</div>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links">
+                <li><a href="#about">关于灯彩</a></li>
+                <li><a href="#inlantern">InLantern计划</a></li>
+                <li><a href="#products">产品体验</a></li>
+                <li><a href="#digital">数字互动</a></li>
+                <li><a href="#heritage">传承保护</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 首页Banner区 -->
+    <header class="banner">
+        <div class="heritage-badge">浙江省级非物质文化遗产</div>
+        <h1>南宋古韵·灯彩新生</h1>
+        <p>深澳非遗的互联与赋能</p>
+    </header>
+
+    <!-- 关于深澳灯彩区 -->
+    <section id="about">
+        <h2>关于深澳灯彩</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>深澳灯彩，起源于南宋时期，是浙江省桐庐县深澳古镇的传统手工艺。其核心工艺以"竹骨纸皮"著称，运用竹篾扎架、宣纸裱糊、彩绘装饰等传统技法，制作出造型精美、寓意深远的灯彩艺术品。</p>
+                <p>在当代，深澳灯彩面临着传承脆弱、传播市场双重失灵的挑战。然而，在国家文化自信战略、乡村振兴政策以及国潮兴起的背景下，这一古老工艺迎来了新的发展机遇。</p>
+                <p>我们秉持"传承—创新—传播"三位一体的理念，通过活态传承、非遗创新、数字传播，让深澳灯彩在新时代焕发新生。</p>
+            </div>
+            <div class="about-image">
+                <p>传统灯彩工艺特写图占位</p>
+            </div>
+        </div>
+        <div class="heritage-status">
+            <div class="status-item">
+                <h3>南宋起源</h3>
+                <p>800余年历史传承</p>
+            </div>
+            <div class="status-item">
+                <h3>竹骨纸皮</h3>
+                <p>核心工艺技法</p>
+            </div>
+            <div class="status-item">
+                <h3>省级非遗</h3>
+                <p>官方认定保护</p>
+            </div>
+            <div class="status-item">
+                <h3>活态传承</h3>
+                <p>创新融合发展</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- InLantern计划核心区 -->
+    <section id="inlantern">
+        <h2>InLantern计划核心</h2>
+        <div class="inlantern-grid">
+            <div class="inlantern-card">
+                <h3>社区内生互联</h3>
+                <ul>
+                    <li>深澳灯彩传习所建设</li>
+                    <li>传统元宵灯会复兴</li>
+                    <li>社区灯彩文化培育</li>
+                    <li>本地匠人技能培训</li>
+                    <li>民俗节庆活动组织</li>
+                </ul>
+            </div>
+            <div class="inlantern-card">
+                <h3>产业创新互联</h3>
+                <ul>
+                    <li>创新产品矩阵开发</li>
+                    <li>文创产业链整合</li>
+                    <li>市场渠道拓展建设</li>
+                    <li>品牌IP孵化运营</li>
+                    <li>跨界合作项目推进</li>
+                </ul>
+            </div>
+            <div class="inlantern-card">
+                <h3>数字传播互联</h3>
+                <ul>
+                    <li>AR游园会体验</li>
+                    <li>云端灯会线上平台</li>
+                    <li>社交媒体矩阵运营</li>
+                    <li>数字文化内容创作</li>
+                    <li>智慧文旅系统对接</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品与体验区 -->
+    <section id="products">
+        <h2>产品与体验</h2>
+        <div class="products-grid">
+            <div class="product-card" onclick="showProductDetail('家居类')">
+                <div class="product-image">
+                    <p>迷你竹篾小夜灯实物图</p>
+                </div>
+                <div class="product-info">
+                    <h4>家居类</h4>
+                    <p>迷你竹篾小夜灯 - 将传统灯彩工艺融入现代家居生活，营造温馨氛围</p>
+                </div>
+                <div class="click-hint">点击查看详情</div>
+            </div>
+            <div class="product-card" onclick="showProductDetail('礼品类')">
+                <div class="product-image">
+                    <p>定制灯彩礼盒实物图</p>
+                </div>
+                <div class="product-info">
+                    <h4>礼品类</h4>
+                    <p>定制灯彩礼盒 - 个性化定制设计，传递文化心意，适合商务馈赠</p>
+                </div>
+                <div class="click-hint">点击查看详情</div>
+            </div>
+            <div class="product-card" onclick="showProductDetail('文创类')">
+                <div class="product-image">
+                    <p>纹样帆布包/书签实物图</p>
+                </div>
+                <div class="product-info">
+                    <h4>文创类</h4>
+                    <p>纹样帆布包/书签 - 提取传统纹样元素，设计符合现代审美的文创产品</p>
+                </div>
+                <div class="click-hint">点击查看详情</div>
+            </div>
+        </div>
+
+        <div class="experience-section">
+            <h3>互动体验项目</h3>
+            <div class="experience-grid">
+                <div class="experience-item">
+                    <h4>灯彩匠人体验营</h4>
+                    <p>深入体验传统灯彩制作工艺，跟随匠人学习"竹骨纸皮"技法，亲手制作一盏属于自己的灯彩作品</p>
+                    <p style="margin-top: 1rem; color: var(--primary-color);">参与式设计理念 | 用户共创体验</p>
+                </div>
+                <div class="experience-item">
+                    <h4>亲子DIY活动</h4>
+                    <p>适合家庭参与的灯彩制作体验，培养孩子动手能力，传承非遗文化，增进亲子感情</p>
+                    <p style="margin-top: 1rem; color: var(--primary-color);">文化教育 | 寓教于乐</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数字互动区 -->
+    <section id="digital" class="digital-section">
+        <h2>数字互动</h2>
+        <div class="digital-grid">
+            <div class="digital-card">
+                <h4>AR游园会</h4>
+                <div class="qr-placeholder">
+                    <p>AR游园会小程序二维码占位</p>
+                </div>
+                <p>扫描二维码，体验AR灯彩游园会</p>
+            </div>
+            <div class="digital-card">
+                <h4>社交媒体</h4>
+                <div class="social-links">
+                    <a href="#">抖音</a>
+                    <a href="#">B站</a>
+                    <a href="#">微博</a>
+                    <a href="#">小红书</a>
+                </div>
+                <p style="margin-top: 1rem;">关注我们，获取最新动态</p>
+            </div>
+            <div class="digital-card">
+                <h4>云端灯会</h4>
+                <div class="qr-placeholder">
+                    <p>云端灯会平台二维码占位</p>
+                </div>
+                <p>线上参与灯会，共享文化盛宴</p>
+            </div>
+        </div>
+
+        <div class="user-works">
+            <h4>我的灯彩创意 - 用户作品展示</h4>
+            <div class="works-grid">
+                <div class="work-item">用户作品1</div>
+                <div class="work-item">用户作品2</div>
+                <div class="work-item">用户作品3</div>
+                <div class="work-item">用户作品4</div>
+                <div class="work-item">用户作品5</div>
+                <div class="work-item">用户作品6</div>
+                <div class="work-item">用户作品7</div>
+                <div class="work-item">用户作品8</div>
+            </div>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <button onclick="uploadWork()" style="background: var(--accent-color); color: var(--primary-color); padding: 0.8rem 2rem; border: none; border-radius: 20px; cursor: pointer; font-size: 1rem;">上传我的作品</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 传承与保护区 -->
+    <section id="heritage">
+        <h2>传承与保护</h2>
+        <div class="heritage-content">
+            <div class="heritage-person">
+                <h3>传承人：申屠飞东</h3>
+                <div class="person-image">
+                    <p>申屠飞东传承人照片占位</p>
+                </div>
+                <p>申屠飞东，深澳灯彩省级代表性传承人，自幼跟随父辈学习灯彩制作技艺，四十余年坚守传承，致力于将传统工艺与现代设计相结合，培养新一代灯彩传承人，推动深澳灯彩走出古镇，走向全国。</p>
+                <p style="margin-top: 1rem;">他曾参与多次国家级、省级非遗展览，获得多项荣誉，是深澳灯彩活态传承的重要推动者。</p>
+            </div>
+            <div class="heritage-protection">
+                <div class="protection-item">
+                    <h4>技艺记录影像包</h4>
+                    <p>系统记录深澳灯彩制作全流程，包括选材、扎架、裱糊、彩绘等各个环节，建立完整的数字影像档案，为教学、研究、传承提供第一手资料。</p>
+                </div>
+                <div class="protection-item">
+                    <h4>口述历史库</h4>
+                    <p>收集整理老匠人、传承人的口述历史，记录深澳灯彩的历史渊源、工艺演变、民俗传承等内容，保存宝贵的文化记忆。</p>
+                </div>
+                <div class="protection-item">
+                    <h4>传承基金</h4>
+                    <p>设立深澳灯彩传承基金，用于支持传承人培养、技艺保护、创新发展等工作，确保非遗传承的可持续性。</p>
+                </div>
+                <div class="protection-item">
+                    <h4>知识产权保护</h4>
+                    <p>建立健全知识产权保护体系，对传统纹样、工艺技法、创新产品等进行商标注册、版权登记，保护深澳灯彩品牌价值。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻动态与联系区 -->
+    <section id="contact">
+        <h2>新闻动态 & 联系我们</h2>
+        <div class="news-contact-section">
+            <div class="news-contact-grid">
+                <div class="news-list">
+                    <h3>最新动态</h3>
+                    <div class="news-item">
+                        <h5>2024年元宵灯会即将开幕</h5>
+                        <p style="margin-bottom: 0.5rem;">深澳古镇将举办传统元宵灯会，展示最新灯彩作品</p>
+                        <span class="date">发布时间：2024-01-15</span>
+                    </div>
+                    <div class="news-item">
+                        <h5>灯彩匠人体验营招募启动</h5>
+                        <p style="margin-bottom: 0.5rem;">邀您亲手制作传统灯彩，体验非遗魅力</p>
+                        <span class="date">发布时间：2024-01-10</span>
+                    </div>
+                    <div class="news-item">
+                        <h5>InLantern计划获省级文化创新奖</h5>
+                        <p style="margin-bottom: 0.5rem;">深澳灯彩创新传承项目获得表彰</p>
+                        <span class="date">发布时间：2024-01-05</span>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>合作咨询</h3>
+                    <p style="margin-bottom: 1rem;">欢迎联系我们，了解更多合作机会</p>
+                    <div class="contact-form">
+                        <input type="text" placeholder="您的姓名">
+                        <input type="email" placeholder="电子邮箱">
+                        <input type="tel" placeholder="联系电话">
+                        <textarea rows="4" placeholder="咨询内容"></textarea>
+                        <button type="button" onclick="submitContact()">提交咨询</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <p>深澳灯彩文化发展有限公司</p>
+            <p>地址：浙江省杭州市桐庐县深澳古镇</p>
+            <p>电话：0571-XXXXXXX | 邮箱：info@deepau-lantern.com</p>
+            <div class="footer-links">
+                <a href="#">关于我们</a>
+                <a href="#">产品中心</a>
+                <a href="#">新闻动态</a>
+                <a href="#">联系合作</a>
+            </div>
+            <div class="copyright">
+                <p>© 2024 深澳灯彩文化发展有限公司 版权所有</p>
+                <p>参考文献：[1] 浙江省非物质文化遗产保护中心. [2] 深澳古镇文化志. [3] 中国传统工艺振兴计划.</p>
+                <p>技术融合 + 市场驱动 | 借鉴上海灯彩戏创新经验 | 参考泉州灯彩用户共创模式</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 产品详情模态框 -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" style="color: var(--primary-color); margin-bottom: 1rem;">产品详情</h3>
+            <div id="modalBody">
+                <!-- 产品详情内容将通过JS动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript接口 -->
+    <script>
+        // 导航栏菜单切换
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // 产品详情展示
+        function showProductDetail(category) {
+            const modal = document.getElementById('productModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            const productDetails = {
+                '家居类': `
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">迷你竹篾小夜灯</h4>
+                    <p style="margin-bottom: 1rem;">将深澳灯彩传统工艺与现代照明技术相结合，打造适合家居使用的小夜灯产品。</p>
+                    <p><strong>特点：</strong></p>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>采用传统竹篾扎架工艺</li>
+                        <li>LED环保光源，安全节能</li>
+                        <li>简约设计，适配多种家居风格</li>
+                        <li>可调节亮度，营造温馨氛围</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>价格：¥198起</strong></p>
+                    <button style="margin-top: 1rem; background: var(--primary-color); color: white; padding: 0.5rem 1.5rem; border: none; border-radius: 5px; cursor: pointer;">立即购买</button>
+                `,
+                '礼品类': `
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">定制灯彩礼盒</h4>
+                    <p style="margin-bottom: 1rem;">个性化定制灯彩礼品，适合商务馈赠、节日庆典等场合。</p>
+                    <p><strong>特点：</strong></p>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>支持图案、文字个性化定制</li>
+                        <li>精美礼盒包装，彰显品味</li>
+                        <li>蕴含深厚文化内涵</li>
+                        <li>可批量定制，适合企业采购</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>价格：¥398起（根据定制方案调整）</strong></p>
+                    <button style="margin-top: 1rem; background: var(--primary-color); color: white; padding: 0.5rem 1.5rem; border: none; border-radius: 5px; cursor: pointer;">咨询定制</button>
+                `,
+                '文创类': `
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">纹样帆布包 / 书签</h4>
+                    <p style="margin-bottom: 1rem;">提取深澳灯彩传统纹样元素，设计符合现代审美的文创产品。</p>
+                    <p><strong>帆布包特点：</strong></p>
+                    <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                        <li>环保帆布材质</li>
+                        <li>传统纹样印花</li>
+                        <li>大容量设计，实用性强</li>
+                        <li>简约时尚，百搭风格</li>
+                    </ul>
+                    <p><strong>书签特点：</strong></p>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>金属材质，精致耐用</li>
+                        <li>传统纹样雕刻</li>
+                        <li>适合阅读爱好者</li>
+                        <li>可作为收藏品</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>价格：帆布包 ¥88 | 书签 ¥28</strong></p>
+                    <button style="margin-top: 1rem; background: var(--primary-color); color: white; padding: 0.5rem 1.5rem; border: none; border-radius: 5px; cursor: pointer;">立即购买</button>
+                `
+            };
+
+            modalTitle.textContent = category + '产品详情';
+            modalBody.innerHTML = productDetails[category];
+            modal.style.display = 'flex';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // 提交联系表单
+        function submitContact() {
+            alert('感谢您的咨询！我们会尽快与您联系。');
+            // TODO: 实际项目中需要连接后端API提交表单数据
+        }
+
+        // 上传作品功能（预留接口）
+        function uploadWork() {
+            alert('作品上传功能即将上线，敬请期待！');
+            // TODO: 实现作品上传功能，包括文件选择、上传到服务器等
+        }
+
+        // AR游园会小程序跳转接口（预留）
+        function launchARApp() {
+            // TODO: 实现AR小程序跳转逻辑
+            console.log('启动AR游园会小程序');
+        }
+
+        // 云端灯会平台跳转接口（预留）
+        function launchCloudLantern() {
+            // TODO: 实现云端灯会平台跳转逻辑
+            console.log('启动云端灯会平台');
+        }
+
+        // 平滑滚动到锚点
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // 移动端点击后关闭菜单
+                    if (window.innerWidth <= 768) {
+                        document.querySelector('.nav-links').classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // 页面加载完成后的初始化
+        window.onload = function() {
+            console.log('深澳灯彩网页加载完成');
+            // TODO: 初始化其他功能，如数据统计、用户追踪等
+        };
+    </script>
+</body>
+</html>
